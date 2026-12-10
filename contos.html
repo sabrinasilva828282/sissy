@@ -155,6 +155,7 @@
       <p class="endnote">Às vezes, a aventura da noite cabe numa sacola de compras — e num coração que demora um pouco para desacelerar. 💗</p>
     </article>
 
+    <div id="novos-contos" aria-live="polite"></div>
   </main>
   <footer><div class="wrap">Feito com respeito, curiosidade e liberdade. © 2026 Sissy & Crossdresser</div></footer>
 
@@ -273,6 +274,50 @@
       setupReader('', 'conto-01');
       setupReader('2', 'conto-02');
       setupReader('3', 'conto-03');
+    })();
+  </script>
+  <script src="contos/historias.js"></script>
+  <script>
+    (() => {
+      const container = document.getElementById('novos-contos');
+      const stories = (window.CONTOS_SISSY || []).filter(story => story.publicado);
+      stories.forEach(story => {
+        const article = document.createElement('article');
+        article.className = 'story';
+        article.id = story.id;
+        const meta = document.createElement('div');
+        meta.className = 'story-meta';
+        meta.textContent = [story.numero, story.categoria, story.data].filter(Boolean).join(' · ');
+        const title = document.createElement('h2');
+        title.textContent = story.titulo;
+        article.append(meta, title);
+        if (story.imagem) {
+          const figure = document.createElement('figure');
+          figure.className = 'story-illustration';
+          const img = document.createElement('img');
+          img.src = story.imagem;
+          img.alt = story.imagemAlt || story.titulo;
+          img.loading = 'lazy';
+          figure.appendChild(img);
+          if (story.legenda) {
+            const caption = document.createElement('figcaption');
+            caption.textContent = story.legenda;
+            figure.appendChild(caption);
+          }
+          article.appendChild(figure);
+        }
+        (story.paragrafos || []).forEach((paragraph, index, all) => {
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          if (index === all.length - 1 && story.fraseFinal) p.className = 'endnote';
+          article.appendChild(p);
+        });
+        if (story.fraseFinal) {
+          const last = article.lastElementChild;
+          if (last && last.tagName === 'P') last.classList.add('endnote');
+        }
+        container.appendChild(article);
+      });
     })();
   </script>
 </body>
