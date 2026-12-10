@@ -21,6 +21,12 @@
     .story-meta{color:var(--pink);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     h2{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.035em;margin:10px 0 24px}
     .story p{margin:0 0 1.15em}.story p:first-of-type:first-letter{float:left;font-size:3.2rem;line-height:.9;padding:7px 9px 0 0;color:var(--pink);font-weight:800}
+    .audio-player{margin:28px 0 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#fffafd,#f9edf3)}
+    .audio-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.audio-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:var(--plum);font-size:1.25rem}
+    .audio-title{font-weight:800;color:var(--plum)}.audio-subtitle{font-size:.85rem;color:var(--muted)}
+    .audio-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.audio-btn{border:0;border-radius:999px;padding:10px 17px;background:var(--plum);color:#fff;font:inherit;font-weight:700;cursor:pointer}.audio-btn.secondary{background:#fff;color:var(--plum);border:1px solid var(--line)}.audio-btn:disabled{opacity:.45;cursor:not-allowed}
+    .audio-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:15px}.audio-options label{display:grid;gap:5px;flex:1;min-width:170px;color:var(--muted);font-size:.82rem;font-weight:700}.audio-options select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+    .audio-status{margin-top:12px;color:var(--muted);font-size:.85rem}.story p.is-speaking{background:#fff1f7;outline:8px solid #fff1f7;border-radius:3px}
     .endnote{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-style:italic}
     footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
     @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}}
@@ -40,6 +46,26 @@
     <article class="story">
       <div class="story-meta">Conto 01 · Academia · Descoberta</div>
       <h2>Um segredo por baixo do look de treino</h2>
+      <section class="audio-player" aria-label="Player de leitura em voz alta">
+        <div class="audio-top">
+          <div class="audio-icon" aria-hidden="true">♫</div>
+          <div><div class="audio-title">Ouvir este conto</div><div class="audio-subtitle">Narração usando a voz do seu navegador</div></div>
+        </div>
+        <div class="audio-actions">
+          <button class="audio-btn" id="audioPlay" type="button">▶ Ouvir conto</button>
+          <button class="audio-btn secondary" id="audioPause" type="button" disabled>Ⅱ Pausar</button>
+          <button class="audio-btn secondary" id="audioStop" type="button" disabled>■ Parar</button>
+        </div>
+        <div class="audio-options">
+          <label>Voz
+            <select id="audioVoice"><option value="">Voz padrão em português</option></select>
+          </label>
+          <label>Velocidade
+            <select id="audioRate"><option value="0.8">Mais lenta</option><option value="0.9" selected>Tranquila</option><option value="1">Normal</option><option value="1.1">Um pouco rápida</option></select>
+          </label>
+        </div>
+        <div class="audio-status" id="audioStatus" role="status" aria-live="polite">Toque em “Ouvir conto” para começar.</div>
+      </section>
       <p>Naquela manhã, a decisão parecia simples — até chegar a hora de colocá-la em prática. A calcinha estava dobrada sobre a cama, delicada, bonita, e completamente diferente de qualquer peça que eu costumava escolher para ir à academia. Fiquei olhando para ela por alguns segundos, sentindo aquele frio na barriga que mistura ansiedade e curiosidade.</p>
       <p>“É só uma peça de roupa”, pensei. Mas eu sabia que, para mim, não era só isso. Era um pequeno gesto de liberdade, um segredo escolhido por mim e que ninguém precisava perceber.</p>
       <p>Vesti a calcinha com cuidado e depois coloquei a roupa habitual de treino: short, camiseta e tênis. Conferi o caimento no espelho. Por fora, tudo parecia igual. Por dentro, porém, havia uma novidade acompanhando cada movimento. Sorri, um pouco tímida, e peguei a bolsa antes que a coragem resolvesse fugir.</p>
@@ -53,5 +79,128 @@
     </article>
   </main>
   <footer><div class="wrap">Feito com respeito, curiosidade e liberdade. © 2026 Sissy & Crossdresser</div></footer>
+  <script>
+    (() => {
+      const playButton = document.getElementById('audioPlay');
+      const pauseButton = document.getElementById('audioPause');
+      const stopButton = document.getElementById('audioStop');
+      const voiceSelect = document.getElementById('audioVoice');
+      const rateSelect = document.getElementById('audioRate');
+      const status = document.getElementById('audioStatus');
+      const paragraphs = Array.from(document.querySelectorAll('#conto-01 .story p:not(.endnote)'));
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        status.textContent = 'A leitura em voz alta não está disponível neste navegador. Experimente abrir esta página no Chrome atualizado.';
+        playButton.disabled = true;
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      let voices = [];
+      let currentIndex = 0;
+      let isPlaying = false;
+      let isPaused = false;
+      let runToken = 0;
+
+      function loadVoices() {
+        voices = synth.getVoices();
+        const previous = voiceSelect.value;
+        voiceSelect.innerHTML = '';
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Voz padrão em português';
+        voiceSelect.appendChild(defaultOption);
+        const portuguese = voices.filter(voice => /^pt(-|_)/i.test(voice.lang));
+        portuguese.forEach((voice, index) => {
+          const option = document.createElement('option');
+          option.value = String(voices.indexOf(voice));
+          option.textContent = voice.name + ' (' + voice.lang + ')';
+          voiceSelect.appendChild(option);
+          if (previous && option.value === previous) option.selected = true;
+          else if (!previous && /^pt-BR$/i.test(voice.lang) && index === 0) option.selected = true;
+        });
+        if (portuguese.length === 0) {
+          defaultOption.textContent = 'Voz padrão do dispositivo (sem voz pt-BR detectada)';
+        }
+      }
+
+      function setActiveParagraph(index) {
+        paragraphs.forEach((paragraph, i) => paragraph.classList.toggle('is-speaking', i === index));
+        if (paragraphs[index]) paragraphs[index].scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
+
+      function updateControls() {
+        pauseButton.disabled = !isPlaying;
+        stopButton.disabled = !isPlaying && !isPaused;
+        pauseButton.textContent = isPaused ? '▶ Continuar' : 'Ⅱ Pausar';
+        playButton.textContent = isPlaying || isPaused ? '↻ Reiniciar' : '▶ Ouvir conto';
+      }
+
+      function speakNext(token) {
+        if (token !== runToken || currentIndex >= paragraphs.length) {
+          if (token === runToken) {
+            isPlaying = false; isPaused = false; currentIndex = 0;
+            setActiveParagraph(-1);
+            status.textContent = 'Conto concluído. Obrigada por ouvir! 💗';
+            updateControls();
+          }
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(paragraphs[currentIndex].innerText.trim());
+        const selectedVoice = voiceSelect.value;
+        if (selectedVoice !== '') utterance.voice = voices[Number(selectedVoice)];
+        else {
+          const brazilianVoice = voices.find(voice => /^pt-BR$/i.test(voice.lang));
+          const portugueseVoice = voices.find(voice => /^pt(-|_)/i.test(voice.lang));
+          if (brazilianVoice || portugueseVoice) utterance.voice = brazilianVoice || portugueseVoice;
+        }
+        utterance.lang = utterance.voice?.lang || 'pt-BR';
+        utterance.rate = Number(rateSelect.value);
+        utterance.pitch = 1.05;
+        utterance.onstart = () => { if (token === runToken) { setActiveParagraph(currentIndex); status.textContent = 'Lendo parágrafo ' + (currentIndex + 1) + ' de ' + paragraphs.length + '…'; } };
+        utterance.onend = () => { if (token === runToken) { currentIndex++; speakNext(token); } };
+        utterance.onerror = event => {
+          if (token !== runToken || event.error === 'canceled' || event.error === 'interrupted') return;
+          isPlaying = false; isPaused = false; updateControls();
+          status.textContent = 'Não foi possível continuar a narração. Tente iniciar novamente.';
+        };
+        synth.speak(utterance);
+      }
+
+      function startReading(fromBeginning) {
+        if (fromBeginning) currentIndex = 0;
+        runToken++;
+        const token = runToken;
+        synth.cancel();
+        isPlaying = true; isPaused = false;
+        updateControls();
+        status.textContent = 'Preparando a narração…';
+        speakNext(token);
+      }
+
+      playButton.addEventListener('click', () => {
+        if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; updateControls(); status.textContent = 'Narração retomada.'; }
+        else startReading(true);
+      });
+      pauseButton.addEventListener('click', () => {
+        if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; status.textContent = 'Narração retomada.'; }
+        else if (isPlaying) { synth.pause(); isPaused = true; isPlaying = false; status.textContent = 'Narração pausada.'; }
+        updateControls();
+      });
+      stopButton.addEventListener('click', () => {
+        runToken++; synth.cancel(); isPlaying = false; isPaused = false; currentIndex = 0;
+        setActiveParagraph(-1); status.textContent = 'Narração interrompida.';
+        updateControls();
+      });
+      voiceSelect.addEventListener('change', () => {
+        if (isPlaying || isPaused) startReading(false);
+      });
+      rateSelect.addEventListener('change', () => {
+        if (isPlaying || isPaused) startReading(false);
+      });
+      if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+      loadVoices();
+      updateControls();
+    })();
+  </script>
 </body>
 </html>
