@@ -276,49 +276,99 @@
       setupReader('3', 'conto-03');
     })();
   </script>
-  <script src="contos/historias.js"></script>
   <script>
     (() => {
       const container = document.getElementById('novos-contos');
-      const stories = (window.CONTOS_SISSY || []).filter(story => story.publicado);
-      stories.forEach(story => {
-        const article = document.createElement('article');
-        article.className = 'story';
-        article.id = story.id;
-        const meta = document.createElement('div');
-        meta.className = 'story-meta';
-        meta.textContent = [story.numero, story.categoria, story.data].filter(Boolean).join(' · ');
-        const title = document.createElement('h2');
-        title.textContent = story.titulo;
-        article.append(meta, title);
-        if (story.imagem) {
-          const figure = document.createElement('figure');
-          figure.className = 'story-illustration';
-          const img = document.createElement('img');
-          img.src = story.imagem;
-          img.alt = story.imagemAlt || story.titulo;
-          img.loading = 'lazy';
-          figure.appendChild(img);
-          if (story.legenda) {
-            const caption = document.createElement('figcaption');
-            caption.textContent = story.legenda;
-            figure.appendChild(caption);
-          }
-          article.appendChild(figure);
-        }
-        (story.paragrafos || []).forEach((paragraph, index, all) => {
-          const p = document.createElement('p');
-          p.textContent = paragraph;
-          if (index === all.length - 1 && story.fraseFinal) p.className = 'endnote';
-          article.appendChild(p);
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+      function inlineMarkdown(value) {
+        return escapeHtml(value)
+          .replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>')
+          .replace(/\\*(.+?)\\*/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+      }
+      function parseFrontMatter(source) {
+        const match = source.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n?([\\s\\S]*)$/);
+        if (!match) return {meta:{}, body:source};
+        const meta = {};
+        match[1].split(/\\r?\\n/).forEach(line => {
+          const field = line.match(/^([a-zA-Z0-9_-]+):\\s*(.*)$/);
+          if (!field) return;
+          let value = field[2].trim();
+          if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1,-1);
+          if (value === 'true') value = true;
+          if (value === 'false') value = false;
+          meta[field[1]] = value;
         });
-        if (story.fraseFinal) {
-          const last = article.lastElementChild;
-          if (last && last.tagName === 'P') last.classList.add('endnote');
+        return {meta, body:match[2]};
+      }
+      function addParagraphs(article, markdown) {
+        markdown.trim().split(/\\n\\s*\\n/).forEach(block => {
+          const text = block.trim();
+          if (!text) return;
+          if (text.startsWith('### ')) {
+            const heading = document.createElement('h3');
+            heading.innerHTML = inlineMarkdown(text.slice(4));
+            article.appendChild(heading);
+            return;
+          }
+          if (text.startsWith('## ')) {
+            const heading = document.createElement('h3');
+            heading.innerHTML = inlineMarkdown(text.slice(3));
+            article.appendChild(heading);
+            return;
+          }
+          const paragraph = document.createElement('p');
+          paragraph.innerHTML = inlineMarkdown(text.replace(/\\n/g,' '));
+          if (text.startsWith('*') && text.endsWith('*')) paragraph.classList.add('endnote');
+          article.appendChild(paragraph);
+        });
+      }
+      async function loadStories() {
+        try {
+          const response = await fetch('contos/manifest.json');
+          if (!response.ok) throw new Error('Não foi possível carregar a lista de contos.');
+          const manifest = await response.json();
+          for (const entry of manifest.contos || []) {
+            if (entry.publicado !== true) continue;
+            const fileResponse = await fetch(entry.arquivo);
+            if (!fileResponse.ok) continue;
+            const parsed = parseFrontMatter(await fileResponse.text());
+            const story = {...entry, ...parsed.meta};
+            if (story.publicado !== true) continue;
+            const article = document.createElement('article');
+            article.className = 'story';
+            article.id = story.id || '';
+            const meta = document.createElement('div');
+            meta.className = 'story-meta';
+            meta.textContent = [story.numero, story.categoria, story.data].filter(Boolean).join(' · ');
+            const title = document.createElement('h2');
+            title.textContent = story.titulo || 'Conto';
+            article.append(meta, title);
+            if (story.imagem) {
+              const figure = document.createElement('figure');
+              figure.className = 'story-illustration';
+              const img = document.createElement('img');
+              img.src = story.imagem;
+              img.alt = story.imagemAlt || story.titulo || 'Imagem do conto';
+              img.loading = 'lazy';
+              figure.appendChild(img);
+              if (story.legenda) {
+                const caption = document.createElement('figcaption');
+                caption.textContent = story.legenda;
+                figure.appendChild(caption);
+              }
+              article.appendChild(figure);
+            }
+            addParagraphs(article, parsed.body);
+            container.appendChild(article);
+          }
+          if (!container.children.length) container.innerHTML = '<p class="notice">Novos contos aparecerão aqui em breve. 💗</p>';
+        } catch (error) {
+          console.error(error);
+          container.innerHTML = '<p class="notice">Não foi possível carregar os novos contos agora. Tente atualizar a página em alguns instantes.</p>';
         }
-        container.appendChild(article);
-      });
+      }
+      loadStories();
     })();
   </script>
 </body>
-</html>
