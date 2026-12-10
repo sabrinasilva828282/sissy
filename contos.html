@@ -20,7 +20,7 @@
     .story{margin-top:34px;padding:clamp(22px,5vw,48px);border:1px solid var(--line);border-radius:24px;background:white;box-shadow:0 16px 50px #58364f0b}
     .story-meta{color:var(--pink);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     h2{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.035em;margin:10px 0 24px}
-    .story p{margin:0 0 1.15em}.story p:first-of-type:first-letter{float:left;font-size:3.2rem;line-height:.9;padding:7px 9px 0 0;color:var(--pink);font-weight:800}
+    .story p{margin:0 0 1.15em}.story-illustration{margin:0 0 26px}.story-illustration img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;border-radius:16px;background:#f8edf3}.story-illustration figcaption{margin-top:9px;color:var(--muted);font-size:.86rem;text-align:center;font-style:italic}.story p:first-of-type:first-letter{float:left;font-size:3.2rem;line-height:.9;padding:7px 9px 0 0;color:var(--pink);font-weight:800}
     .audio-player{margin:28px 0 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#fffafd,#f9edf3)}
     .audio-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.audio-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:var(--plum);font-size:1.25rem}
     .audio-title{font-weight:800;color:var(--plum)}.audio-subtitle{font-size:.85rem;color:var(--muted)}
@@ -43,9 +43,9 @@
     <h1>Contos & <span style="color:var(--pink)">fantasias</span></h1>
     <p class="lead">Histórias sobre descobertas, pequenos riscos, feminilidade e aqueles momentos em que a coragem fala mais alto que a vergonha.</p>
     <div class="notice"><strong>Conteúdo 18+.</strong> Ficção sensual destinada exclusivamente a adultos. Todas as situações são imaginadas entre pessoas adultas e com respeito aos limites e ao consentimento.</div>
-    <article class="story">
+    <article class="story" id="conto-01">
       <div class="story-meta">Conto 01 · Academia · Descoberta</div>
-      <h2>Um segredo por baixo do look de treino</h2>
+      <h2>Um segredo por baixo do look de treino</h2>\n      <figure class="story-illustration">\n        <img src="fotos/contos/conto_01.png" alt="Pessoa em roupa de academia rosa e short cinza, vista de costas e sem mostrar o rosto." loading="lazy">\n        <figcaption>Um pequeno segredo por baixo do look de treino. 💗</figcaption>\n      </figure>
       <section class="audio-player" aria-label="Player de leitura em voz alta">
         <div class="audio-top">
           <div class="audio-icon" aria-hidden="true">♫</div>
@@ -87,7 +87,7 @@
       const voiceSelect = document.getElementById('audioVoice');
       const rateSelect = document.getElementById('audioRate');
       const status = document.getElementById('audioStatus');
-      const paragraphs = Array.from(document.querySelectorAll('#conto-01 .story p:not(.endnote)'));
+      const paragraphs = Array.from(document.querySelectorAll('#conto-01 p:not(.endnote)'));
       if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
         status.textContent = 'A leitura em voz alta não está disponível neste navegador. Experimente abrir esta página no Chrome atualizado.';
         playButton.disabled = true;
