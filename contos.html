@@ -334,7 +334,6 @@
             if (!fileResponse.ok) continue;
             const parsed = parseFrontMatter(await fileResponse.text());
             const story = {...entry, ...parsed.meta};
-            if (story.publicado !== true) continue;
             const article = document.createElement('article');
             article.className = 'story';
             article.id = story.id || '';
