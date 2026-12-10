@@ -81,129 +81,160 @@
       <p>Em casa, antes de trocar de roupa, olhei mais uma vez para o espelho e sorri. Talvez, para outra pessoa, tivesse sido apenas mais um dia comum de academia. Para mim, foi o dia em que tive coragem de experimentar algo novo sem precisar explicar nada a ninguém.</p>
       <p class="endnote">Às vezes, a coragem não chega fazendo barulho. Às vezes, ela cabe discretamente por baixo da roupa de treino — e acompanha a gente em cada passo. 💗</p>
     </article>
+
+    <article class="story" id="conto-02">
+      <div class="story-meta">Conto 02 · Academia · Autoconfiança</div>
+      <h2>O dia em que minhas pernas ficaram à mostra</h2>
+      <section class="audio-player" aria-label="Player de leitura em voz alta">
+        <div class="audio-top">
+          <div class="audio-icon" aria-hidden="true">♫</div>
+          <div><div class="audio-title">Ouvir este conto</div><div class="audio-subtitle">Narração usando a voz do seu navegador</div></div>
+        </div>
+        <div class="audio-actions">
+          <button class="audio-btn" id="audioPlay2" type="button">▶ Ouvir conto</button>
+          <button class="audio-btn secondary" id="audioPause2" type="button" disabled>Ⅱ Pausar</button>
+          <button class="audio-btn secondary" id="audioStop2" type="button" disabled>■ Parar</button>
+        </div>
+        <div class="audio-options">
+          <label>Voz
+            <select id="audioVoice2"><option value="">Voz padrão em português</option></select>
+          </label>
+          <label>Velocidade
+            <select id="audioRate2"><option value="0.8">Mais lenta</option><option value="0.9" selected>Tranquila</option><option value="1">Normal</option><option value="1.1">Um pouco rápida</option></select>
+          </label>
+        </div>
+        <div class="audio-status" id="audioStatus2" role="status" aria-live="polite">Toque em “Ouvir conto” para começar.</div>
+      </section>
+      <p>Eu já tinha um costume: cuidava do corpo e depilava quase tudo, mas nas pernas sempre deixava alguns milímetros de pelo. Era uma escolha automática, daquelas que a gente repete sem pensar muito. Só que, naquela semana, comecei a imaginar como seria ver minhas pernas completamente lisinhas — sem deixar aquela faixa discreta que eu mantinha por hábito.</p>
+      <p>A ideia ficou comigo por alguns dias. Até que, numa manhã em casa, resolvi experimentar. Separei um tempo, preparei tudo com calma e fui fazendo a depilação sem pressa. Quando terminei, passei a mão pela canela e depois pela coxa. A sensação era diferente: a pele parecia mais suave, e minhas pernas tinham um aspecto que eu nunca tinha visto em mim daquele jeito.</p>
+      <p>Fiquei alguns instantes diante do espelho, observando o resultado. Não era uma mudança enorme para o mundo, mas para mim era. Pela primeira vez, não havia nenhum pedacinho de pelo que eu tivesse deixado de propósito. Sorri, um pouco surpresa com a minha própria coragem, e pensei: “Hoje eu vou deixar minhas pernas aparecerem.”</p>
+      <p>Escolhi o short mais curto que tinha para treinar. Vesti uma camiseta simples, calcei o tênis e conferi o visual. O short deixava minhas pernas bem mais à mostra do que eu costumava permitir. Por um instante, a velha timidez apareceu: será que alguém ia reparar? Será que eu me sentiria confortável durante o treino inteiro?</p>
+      <p>Na academia, comecei pelo aquecimento e depois segui para o treino de pernas. No começo, fiquei um pouco autoconsciente ao caminhar entre os aparelhos. A cada troca de exercício, percebia o movimento do short e a pele lisa das pernas. Mas, conforme fui entrando no ritmo, a insegurança começou a perder espaço. Eu estava ali para treinar — e também para experimentar aquela sensação nova.</p>
+      <p>Foi entre uma série e outra que percebi um rapaz olhando na minha direção. Primeiro achei que fosse impressão. Voltei a organizar os pesos e, quando olhei de novo, notei que ele observava minhas pernas. Não havia nada invasivo no jeito dele; era apenas aquele olhar que demora um pouquinho mais do que o acaso explicaria. Parecia gostar do que via.</p>
+      <p>Senti um frio na barriga imediato. Baixei os olhos por um segundo, tentando disfarçar o sorriso que ameaçava aparecer. Meu rosto esquentou e, de repente, fiquei muito consciente do short, das pernas lisinhas e da decisão que tinha tomado naquela manhã. Uma parte de mim ficou tímida; outra gostou de ser notada. Era uma sensação nova, delicada e surpreendentemente boa.</p>
+      <p>Não aconteceu nenhuma grande cena. Não trocamos palavras, nem precisei transformar aquele momento em alguma coisa. Continuei meu treino, mas agora com um sorriso discreto e uma confiança que não estava ali quando entrei. Às vezes, basta perceber que alguém notou um detalhe que a gente escolheu mostrar para o próprio corpo parecer diferente.</p>
+      <p>Terminei as últimas séries, guardei os pesos e fui para casa. No caminho, o frio na barriga foi dando lugar a uma satisfação tranquila. Eu tinha feito algo que antes adiava: depilei as pernas por completo, escolhi o short mais curto que tinha e fui treinar sem tentar esconder o resultado.</p>
+      <p>Em casa, olhei minhas pernas mais uma vez. Ainda estavam lisinhas, e eu continuava gostando daquela sensação. O olhar do rapaz talvez tivesse sido apenas um instante para ele, mas para mim virou parte de uma lembrança especial: o dia em que me permiti aparecer um pouco mais, sem precisar dar explicações.</p>
+      <p class="endnote">Naquele dia, minhas pernas ficaram à mostra — mas foi a minha confiança que mais apareceu. 💗</p>
+    </article>
+
   </main>
   <footer><div class="wrap">Feito com respeito, curiosidade e liberdade. © 2026 Sissy & Crossdresser</div></footer>
+
   <script>
     (() => {
-      const playButton = document.getElementById('audioPlay');
-      const pauseButton = document.getElementById('audioPause');
-      const stopButton = document.getElementById('audioStop');
-      const voiceSelect = document.getElementById('audioVoice');
-      const rateSelect = document.getElementById('audioRate');
-      const status = document.getElementById('audioStatus');
-      const paragraphs = Array.from(document.querySelectorAll('#conto-01 p:not(.endnote)'));
-      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-        status.textContent = 'A leitura em voz alta não está disponível neste navegador. Experimente abrir esta página no Chrome atualizado.';
-        playButton.disabled = true;
-        return;
-      }
-
-      const synth = window.speechSynthesis;
-      let voices = [];
-      let currentIndex = 0;
-      let isPlaying = false;
-      let isPaused = false;
-      let runToken = 0;
-
-      function loadVoices() {
-        voices = synth.getVoices();
-        const previous = voiceSelect.value;
-        voiceSelect.innerHTML = '';
-        const defaultOption = document.createElement('option');
-        defaultOption.value = '';
-        defaultOption.textContent = 'Voz padrão em português';
-        voiceSelect.appendChild(defaultOption);
-        const portuguese = voices.filter(voice => /^pt(-|_)/i.test(voice.lang));
-        portuguese.forEach((voice, index) => {
-          const option = document.createElement('option');
-          option.value = String(voices.indexOf(voice));
-          option.textContent = voice.name + ' (' + voice.lang + ')';
-          voiceSelect.appendChild(option);
-          if (previous && option.value === previous) option.selected = true;
-          else if (!previous && /^pt-BR$/i.test(voice.lang) && index === 0) option.selected = true;
-        });
-        if (portuguese.length === 0) {
-          defaultOption.textContent = 'Voz padrão do dispositivo (sem voz pt-BR detectada)';
-        }
-      }
-
-      function setActiveParagraph(index) {
-        paragraphs.forEach((paragraph, i) => paragraph.classList.toggle('is-speaking', i === index));
-        if (paragraphs[index]) paragraphs[index].scrollIntoView({behavior:'smooth',block:'nearest'});
-      }
-
-      function updateControls() {
-        pauseButton.disabled = !isPlaying;
-        stopButton.disabled = !isPlaying && !isPaused;
-        pauseButton.textContent = isPaused ? '▶ Continuar' : 'Ⅱ Pausar';
-        playButton.textContent = isPlaying || isPaused ? '↻ Reiniciar' : '▶ Ouvir conto';
-      }
-
-      function speakNext(token) {
-        if (token !== runToken || currentIndex >= paragraphs.length) {
-          if (token === runToken) {
-            isPlaying = false; isPaused = false; currentIndex = 0;
-            setActiveParagraph(-1);
-            status.textContent = 'Conto concluído. Obrigada por ouvir! 💗';
-            updateControls();
-          }
+      function setupReader(suffix, articleId) {
+        const playButton = document.getElementById('audioPlay' + suffix);
+        const pauseButton = document.getElementById('audioPause' + suffix);
+        const stopButton = document.getElementById('audioStop' + suffix);
+        const voiceSelect = document.getElementById('audioVoice' + suffix);
+        const rateSelect = document.getElementById('audioRate' + suffix);
+        const status = document.getElementById('audioStatus' + suffix);
+        const article = document.getElementById(articleId);
+        const paragraphs = Array.from(article.querySelectorAll('p:not(.endnote)'));
+        if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+          status.textContent = 'A leitura em voz alta não está disponível neste navegador. Experimente abrir esta página no Chrome atualizado.';
+          playButton.disabled = true;
           return;
         }
-        const utterance = new SpeechSynthesisUtterance(paragraphs[currentIndex].innerText.trim());
-        const selectedVoice = voiceSelect.value;
-        if (selectedVoice !== '') utterance.voice = voices[Number(selectedVoice)];
-        else {
-          const brazilianVoice = voices.find(voice => /^pt-BR$/i.test(voice.lang));
-          const portugueseVoice = voices.find(voice => /^pt(-|_)/i.test(voice.lang));
-          if (brazilianVoice || portugueseVoice) utterance.voice = brazilianVoice || portugueseVoice;
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let isPaused = false;
+        let runToken = 0;
+
+        function loadVoices() {
+          voices = synth.getVoices();
+          const previous = voiceSelect.value;
+          voiceSelect.innerHTML = '';
+          const defaultOption = document.createElement('option');
+          defaultOption.value = '';
+          defaultOption.textContent = 'Voz padrão em português';
+          voiceSelect.appendChild(defaultOption);
+          const portuguese = voices.filter(voice => /^pt(-|_)/i.test(voice.lang));
+          portuguese.forEach((voice, index) => {
+            const option = document.createElement('option');
+            option.value = String(voices.indexOf(voice));
+            option.textContent = voice.name + ' (' + voice.lang + ')';
+            voiceSelect.appendChild(option);
+            if (previous && option.value === previous) option.selected = true;
+            else if (!previous && /^pt-BR$/i.test(voice.lang) && index === 0) option.selected = true;
+          });
+          if (portuguese.length === 0) defaultOption.textContent = 'Voz padrão do dispositivo (sem voz pt-BR detectada)';
         }
-        utterance.lang = utterance.voice?.lang || 'pt-BR';
-        utterance.rate = Number(rateSelect.value);
-        utterance.pitch = 1.05;
-        utterance.onstart = () => { if (token === runToken) { setActiveParagraph(currentIndex); status.textContent = 'Lendo parágrafo ' + (currentIndex + 1) + ' de ' + paragraphs.length + '…'; } };
-        utterance.onend = () => { if (token === runToken) { currentIndex++; speakNext(token); } };
-        utterance.onerror = event => {
-          if (token !== runToken || event.error === 'canceled' || event.error === 'interrupted') return;
-          isPlaying = false; isPaused = false; updateControls();
-          status.textContent = 'Não foi possível continuar a narração. Tente iniciar novamente.';
-        };
-        synth.speak(utterance);
+        function setActiveParagraph(index) {
+          paragraphs.forEach((paragraph, i) => paragraph.classList.toggle('is-speaking', i === index));
+          if (paragraphs[index]) paragraphs[index].scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+        function updateControls() {
+          pauseButton.disabled = !isPlaying && !isPaused;
+          stopButton.disabled = !isPlaying && !isPaused;
+          pauseButton.textContent = isPaused ? '▶ Continuar' : 'Ⅱ Pausar';
+          playButton.textContent = isPlaying || isPaused ? '↻ Reiniciar' : '▶ Ouvir conto';
+        }
+        function speakNext(token) {
+          if (token !== runToken || currentIndex >= paragraphs.length) {
+            if (token === runToken) {
+              isPlaying = false; isPaused = false; currentIndex = 0;
+              setActiveParagraph(-1);
+              status.textContent = 'Conto concluído. Obrigada por ouvir! 💗';
+              updateControls();
+            }
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(paragraphs[currentIndex].innerText.trim());
+          const selectedVoice = voiceSelect.value;
+          if (selectedVoice !== '') utterance.voice = voices[Number(selectedVoice)];
+          else {
+            const brazilianVoice = voices.find(voice => /^pt-BR$/i.test(voice.lang));
+            const portugueseVoice = voices.find(voice => /^pt(-|_)/i.test(voice.lang));
+            if (brazilianVoice || portugueseVoice) utterance.voice = brazilianVoice || portugueseVoice;
+          }
+          utterance.lang = utterance.voice?.lang || 'pt-BR';
+          utterance.rate = Number(rateSelect.value);
+          utterance.pitch = 1.05;
+          utterance.onstart = () => { if (token === runToken) { setActiveParagraph(currentIndex); status.textContent = 'Lendo parágrafo ' + (currentIndex + 1) + ' de ' + paragraphs.length + '…'; } };
+          utterance.onend = () => { if (token === runToken) { currentIndex++; speakNext(token); } };
+          utterance.onerror = event => {
+            if (token !== runToken || event.error === 'canceled' || event.error === 'interrupted') return;
+            isPlaying = false; isPaused = false; updateControls();
+            status.textContent = 'Não foi possível continuar a narração. Tente iniciar novamente.';
+          };
+          synth.speak(utterance);
+        }
+        function startReading(fromBeginning) {
+          if (fromBeginning) currentIndex = 0;
+          runToken++;
+          const token = runToken;
+          synth.cancel();
+          isPlaying = true; isPaused = false;
+          updateControls();
+          status.textContent = 'Preparando a narração…';
+          speakNext(token);
+        }
+        playButton.addEventListener('click', () => {
+          if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; updateControls(); status.textContent = 'Narração retomada.'; }
+          else startReading(true);
+        });
+        pauseButton.addEventListener('click', () => {
+          if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; status.textContent = 'Narração retomada.'; }
+          else if (isPlaying) { synth.pause(); isPaused = true; isPlaying = false; status.textContent = 'Narração pausada.'; }
+          updateControls();
+        });
+        stopButton.addEventListener('click', () => {
+          runToken++; synth.cancel(); isPlaying = false; isPaused = false; currentIndex = 0;
+          setActiveParagraph(-1); status.textContent = 'Narração interrompida.';
+          updateControls();
+        });
+        voiceSelect.addEventListener('change', () => { if (isPlaying || isPaused) startReading(false); });
+        rateSelect.addEventListener('change', () => { if (isPlaying || isPaused) startReading(false); });
+        if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+        loadVoices();
+        updateControls();
       }
-
-      function startReading(fromBeginning) {
-        if (fromBeginning) currentIndex = 0;
-        runToken++;
-        const token = runToken;
-        synth.cancel();
-        isPlaying = true; isPaused = false;
-        updateControls();
-        status.textContent = 'Preparando a narração…';
-        speakNext(token);
-      }
-
-      playButton.addEventListener('click', () => {
-        if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; updateControls(); status.textContent = 'Narração retomada.'; }
-        else startReading(true);
-      });
-      pauseButton.addEventListener('click', () => {
-        if (isPaused) { synth.resume(); isPaused = false; isPlaying = true; status.textContent = 'Narração retomada.'; }
-        else if (isPlaying) { synth.pause(); isPaused = true; isPlaying = false; status.textContent = 'Narração pausada.'; }
-        updateControls();
-      });
-      stopButton.addEventListener('click', () => {
-        runToken++; synth.cancel(); isPlaying = false; isPaused = false; currentIndex = 0;
-        setActiveParagraph(-1); status.textContent = 'Narração interrompida.';
-        updateControls();
-      });
-      voiceSelect.addEventListener('change', () => {
-        if (isPlaying || isPaused) startReading(false);
-      });
-      rateSelect.addEventListener('change', () => {
-        if (isPlaying || isPaused) startReading(false);
-      });
-      if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
-      loadVoices();
-      updateControls();
+      setupReader('', 'conto-01');
+      setupReader('2', 'conto-02');
     })();
   </script>
 </body>
