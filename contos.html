@@ -282,16 +282,16 @@
       const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
       function inlineMarkdown(value) {
         return escapeHtml(value)
-          .replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>')
-          .replace(/\\*(.+?)\\*/g, '<em>$1</em>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
           .replace(/`([^`]+)`/g, '<code>$1</code>');
       }
       function parseFrontMatter(source) {
-        const match = source.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n?([\\s\\S]*)$/);
+        const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
         if (!match) return {meta:{}, body:source};
         const meta = {};
-        match[1].split(/\\r?\\n/).forEach(line => {
-          const field = line.match(/^([a-zA-Z0-9_-]+):\\s*(.*)$/);
+        match[1].split(/\r?\n/).forEach(line => {
+          const field = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
           if (!field) return;
           let value = field[2].trim();
           if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1,-1);
@@ -302,7 +302,7 @@
         return {meta, body:match[2]};
       }
       function addParagraphs(article, markdown) {
-        markdown.trim().split(/\\n\\s*\\n/).forEach(block => {
+        markdown.trim().split(/\n\s*\n/).forEach(block => {
           const text = block.trim();
           if (!text) return;
           if (text.startsWith('### ')) {
@@ -318,7 +318,7 @@
             return;
           }
           const paragraph = document.createElement('p');
-          paragraph.innerHTML = inlineMarkdown(text.replace(/\\n/g,' '));
+          paragraph.innerHTML = inlineMarkdown(text.replace(/\n/g,' '));
           if (text.startsWith('*') && text.endsWith('*')) paragraph.classList.add('endnote');
           article.appendChild(paragraph);
         });
