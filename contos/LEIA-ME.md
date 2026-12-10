@@ -1,15 +1,28 @@
-# Como adicionar um conto
+# Como publicar um conto pelo GitHub
 
-Você pode publicar histórias diretamente pelo GitHub, sem editar o HTML.
+Agora cada história fica em seu próprio arquivo Markdown (.md). Você não precisa editar o HTML nem escrever JavaScript.
 
-1. Abra o arquivo [historias.js](historias.js) nesta pasta.
-2. Clique no lápis (**Edit this file**).
-3. Duplique o objeto de exemplo completo, começando em `{` e terminando em `}`, dentro da lista.
-4. Edite título, categoria, data e os parágrafos. Mantenha vírgulas entre os campos e entre os objetos.
-5. Para o primeiro conto novo, envie a imagem para `fotos/contos/conto_04.png`. O nome já está reservado no modelo.
-6. Quando estiver pronto, altere `publicado: false` para `publicado: true`.
-7. Clique em **Commit changes**. O site será atualizado pelo GitHub Pages.
+## Arquivos
 
-Para o conto seguinte, use um novo ID (por exemplo `conto-05`) e o arquivo de imagem `fotos/contos/conto_05.png`.
+- `modelo.md`: modelo para copiar quando criar uma história.
+- `manifest.json`: lista dos contos que o site deve carregar.
+- `conto_04.md`: primeiro modelo de história, ainda não publicado.
+- `../fotos/contos/`: pasta das imagens de capa.
 
-**Importante:** não apague os colchetes `[` e `]` de `window.CONTOS_SISSY`, nem as vírgulas entre os objetos. Use caminhos relativos exatamente como no exemplo.
+## Publicar uma história
+
+1. Abra `contos/modelo.md` e copie todo o conteúdo.
+2. Crie um arquivo novo nesta pasta, por exemplo `conto_05.md`, e cole o modelo.
+3. Edite os campos entre os dois blocos `---`: título, número, categoria, data, imagem, legenda e publicação.
+4. Escreva a história abaixo do segundo `---`. Separe os parágrafos com uma linha em branco. Você pode usar **negrito**, *itálico* e títulos começando com `## `.
+5. Envie a imagem para `fotos/contos/` com o nome indicado no campo `imagem`. Exemplo: `fotos/contos/conto_05.png`.
+6. Abra `contos/manifest.json` e acrescente uma entrada na lista `contos`, com o caminho do Markdown e `publicado: true`.
+7. Faça Commit changes. O site carregará o arquivo Markdown e exibirá a história automaticamente.
+
+## Atenção
+
+- O caminho da imagem é relativo à raiz do site: use `fotos/contos/nome-da-imagem.png`.
+- O caminho do Markdown no manifesto é relativo à raiz do site: use `contos/conto_05.md`.
+- Para deixar uma história em rascunho, mantenha `publicado: false` no manifesto ou no próprio arquivo.
+- Use um ID diferente para cada conto, como `conto-05`, `conto-06` etc.
+- O GitHub não mantém pastas vazias; os arquivos de instrução e modelo garantem que as pastas apareçam.
