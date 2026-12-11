@@ -7,7 +7,7 @@ data: "Dezembro de 2026"
 imagem: "fotos/contos/conto_04.png"
 imagemAlt: "Imagem de capa do conto 04"
 legenda: "Ele trancou a porta… e se entregou pela primeira vez. 💗"
-publicado: false
+publicado: true
 ---
 
 Ele trancou a porta duas vezes. Depois verificou as janelas. A casa estava vazia. Silêncio absoluto.
