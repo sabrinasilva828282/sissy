@@ -1,6 +1,6 @@
 ---
-numero: "Conto 05
-id: "conto-05
+numero: "Conto 05"
+id: "conto-05"
 titulo: "Babydoll Vermelho"
 categoria: "Sissy"
 data: "Dezembro de 2026"
