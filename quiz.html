@@ -1,31 +1,210 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8edf3"><title>Quiz de autoconhecimento | Sissy & Crossdresser</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8edf3">
+<title>Quiz Íntimo | Sissy, Crossdresser ou Nenhum</title>
 <style>
-:root{--ink:#30232d;--muted:#766674;--pink:#c65d91;--rose:#f4dce8;--cream:#fffafc;--line:#eadbe4;--plum:#58364f}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fffafc,#f8eef3);color:var(--ink);font:16px/1.65 system-ui,sans-serif}.wrap{width:min(760px,calc(100% - 32px));margin:50px auto}.brand{color:var(--plum);font-weight:800;text-decoration:none}.eyebrow{color:var(--pink);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:12px 0}.muted{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);margin-top:25px}.top{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:.9rem}.bar{height:7px;background:var(--rose);border-radius:20px;flex:1;overflow:hidden}.bar span{display:block;height:100%;background:var(--pink);width:11%;transition:width .2s}.question{font-size:1.3rem;font-weight:750;margin:26px 0 18px;line-height:1.3}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);font:inherit;cursor:pointer}.option.selected,.option:hover{border-color:var(--pink);background:#fff5fa}.dot{width:19px;height:19px;flex:0 0 19px;border:2px solid #c9b5c2;border-radius:50%;margin-top:4px}.selected .dot{border:6px solid var(--pink)}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.btn{border:0;border-radius:999px;padding:12px 20px;background:var(--plum);color:white;font-weight:700;font-size:1rem;cursor:pointer}.btn.alt{background:white;color:var(--plum);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}.result{background:#fff5fa;border:1px solid var(--rose);padding:20px;border-radius:16px;margin-top:25px}.result h2{color:var(--plum)}.result p{color:var(--muted)}.note{font-size:.88rem;color:var(--muted);margin-top:22px}a{color:var(--plum)}[hidden]{display:none!important}
-</style></head><body><main class="wrap"><a class="brand" href="index.html">← SISSY & CROSSDRESSER</a><p class="eyebrow">Autoconhecimento • 9 perguntas</p><h1>Que palavras combinam com você?</h1><p class="muted">Responda com sinceridade e sem pressão. O quiz explora expressão, identificação e atração como dimensões diferentes — elas podem coexistir de várias maneiras.</p>
-<div class="card"><div class="top"><span id="progress">Pergunta 1 de 9</span><div class="bar"><span id="bar"></span></div></div><div id="question" class="question" aria-live="polite"></div><div id="options" class="options"></div><div class="actions"><button class="btn alt" id="back" disabled>Voltar</button><button class="btn" id="next" disabled>Próxima</button></div><div id="result" class="result" aria-live="polite" hidden></div><p class="note">Este quiz é uma reflexão informal, não um teste psicológico ou diagnóstico. Não existe resultado certo ou errado, e você não precisa adotar rótulo algum.</p></div></main>
+:root{--ink:#30232d;--muted:#766674;--pink:#c65d91;--rose:#f4dce8;--cream:#fffafc;--line:#eadbe4;--plum:#58364f}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fffafc,#f8eef3);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+.wrap{width:min(760px,calc(100% - 32px));margin:50px auto}
+.brand{color:var(--plum);font-weight:800;text-decoration:none}
+.eyebrow{color:var(--pink);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:12px 0}
+.muted{color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);margin-top:25px}
+.top{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:.9rem}
+.bar{height:7px;background:var(--rose);border-radius:20px;flex:1;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--pink);width:11%;transition:width .2s}
+.question{font-size:1.3rem;font-weight:750;margin:26px 0 18px;line-height:1.3}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);font:inherit;cursor:pointer}
+.option.selected,.option:hover{border-color:var(--pink);background:#fff5fa}
+.dot{width:19px;height:19px;flex:0 0 19px;border:2px solid #c9b5c2;border-radius:50%;margin-top:4px}
+.selected .dot{border:6px solid var(--pink)}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:var(--plum);color:white;font-weight:700;font-size:1rem;cursor:pointer}
+.btn.alt{background:white;color:var(--plum);border:1px solid var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.result{background:#fff5fa;border:1px solid var(--rose);padding:20px;border-radius:16px;margin-top:25px}
+.result h2{color:var(--plum)}
+.result p{color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);margin-top:22px}
+a{color:var(--plum)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="brand" href="#">← SISSY & CROSSDRESSER</a>
+<p class="eyebrow">Quiz íntimo • 10 perguntas</p>
+<h1>Você é sissy, crossdresser ou nenhum dos dois?</h1>
+<p class="muted">Responda com total sinceridade. As perguntas são bem diretas e íntimas de propósito. Não existe resposta certa ou errada — só o que você realmente sente.</p>
+
+<div class="card">
+<div class="top">
+<span id="progress">Pergunta 1 de 10</span>
+<div class="bar"><span id="bar"></span></div>
+</div>
+<div id="question" class="question" aria-live="polite"></div>
+<div id="options" class="options"></div>
+<div class="actions">
+<button class="btn alt" id="back" disabled>Voltar</button>
+<button class="btn" id="next" disabled>Próxima</button>
+</div>
+<div id="result" class="result" aria-live="polite" hidden></div>
+<p class="note">Este quiz é só uma reflexão informal e bem explícita. Não é diagnóstico de nada. Você pode se identificar com um, com os dois, ou com nenhum — e mudar de ideia quando quiser.</p>
+</div>
+</main>
+
 <script>
 (()=>{
-const qs=[
-["Quando pensa em roupas e estilos femininos, o que mais combina com você?",[["Gosto de experimentar e usar essas roupas em alguns momentos.",{cross:2}],["É uma parte importante de como gosto de me expressar.",{cross:2,sissy:1}],["Não tenho vontade de usar roupas associadas ao feminino.",{}],["Ainda estou descobrindo.",{}]]],
-["Como se sente ao se apresentar de forma mais feminina?",[["Feliz, confiante ou mais autêntico.",{cross:1,sissy:2}],["Curioso, divertido; gosto da experiência.",{cross:2}],["Indiferente ou não é algo que procuro.",{}],["Tenho sentimentos mistos.",{}]]],
-["Você gostaria de repetir essa experiência?",[["Sim, com frequência.",{cross:2,sissy:1}],["De vez em quando, em ocasiões específicas.",{cross:2}],["Não, prefiro minha apresentação habitual.",{}],["Ainda não sei.",{}]]],
-["A palavra “sissy” faz sentido para você?",[["Sim, gosto de me identificar com ela.",{sissy:3}],["Talvez; quero conhecer melhor o termo.",{sissy:1}],["Não, não me representa.",{}],["Prefiro não usar rótulos.",{}]]],
-["O que mais importa nessa exploração?",[["Moda, roupas, maquiagem ou aparência.",{cross:2}],["Uma expressão feminina que sinto como parte de mim.",{cross:1,sissy:2}],["Uma brincadeira, fantasia ou personagem consensual.",{sissy:1}],["Nada disso me interessa.",{}]]],
-["Como você descreveria sua identidade de gênero?",[["Sou homem e me sinto confortável sendo reconhecido assim.",{man:1}],["Sou mulher.",{woman:1}],["Sou não binário, fluido ou uso outro termo.",{otherid:1}],["Ainda estou explorando / não sei.",{}]]],
-["Por quem costuma sentir atração romântica ou sexual?",[["Principalmente por pessoas de outro gênero.",{hetero:1}],["Principalmente por pessoas do mesmo gênero.",{homo:1}],["Por pessoas de mais de um gênero.",{multi:1}],["Não sinto atração ou não quero definir.",{undefined:1}],["Ainda não sei.",{undefined:1}]]],
-["Usar roupas femininas muda por quem você sente atração?",[["Não. Minha roupa não define minha orientação.",{separate:1}],["Não sei dizer.",{}],["Para mim, essas coisas se misturam, mas ainda estou entendendo.",{}]]],
-["Qual frase descreve melhor seu momento atual?",[["Quero explorar roupas e apresentação feminina.",{cross:1}],["Quero entender se “sissy” é uma palavra que me representa.",{sissy:1}],["Estou confortável com minha expressão atual e não busco isso.",{}],["Quero descobrir tudo sem pressa e sem rótulos.",{}]]]
+const qs = [
+["Você já sentiu vontade real de vestir roupas femininas (calcinha, sutiã, vestido, meia-calça…)?",
+[["Sim, e já usei várias vezes.",{cross:3,sissy:1}],
+["Sim, penso nisso com frequência, mas ainda não usei (ou usei pouco).",{cross:2,sissy:1}],
+["Já experimentei por curiosidade, mas não virou algo importante.",{cross:1}],
+["Não, não tenho esse desejo.",{}]]],
+
+["Quando imagina ou se veste de mulher, o que mais te excita?",
+[["A sensação de ficar bonita, delicada e feminina.",{cross:2,sissy:2}],
+["A ideia de ser vista ou tratada como uma putinha submissa.",{sissy:3}],
+["Só a novidade de experimentar roupa diferente.",{cross:1}],
+["Não me excita.",{}]]],
+
+["Você já sentiu (ou sente) vontade de dar o cu?",
+[["Sim, e gosto muito / quero fazer com frequência.",{sissy:3}],
+["Tenho curiosidade forte e fantasio bastante.",{sissy:2}],
+["Já pensei nisso, mas não é algo que me domina.",{sissy:1}],
+["Não tenho interesse.",{}]]],
+
+["Como você se sente com a ideia de ser penetrado por um homem (ou por um brinquedo enquanto se sente feminina)?",
+[["Me deixa muito excitado e submisso.",{sissy:3}],
+["Me deixa curioso e um pouco excitado.",{sissy:2}],
+["Não me atrai especialmente.",{}],
+["Me desagrada.",{}]]],
+
+["Você já se masturbou pensando em si mesmo vestido de mulher?",
+[["Sim, várias vezes. É uma das minhas fantasias favoritas.",{cross:2,sissy:2}],
+["Sim, algumas vezes.",{cross:1,sissy:1}],
+["Raramente ou quase nunca.",{}],
+["Nunca.",{}]]],
+
+["Você gosta (ou gostaria) de se sentir “menor”, “fraco” ou “dominado” durante o sexo?",
+[["Sim, isso me deixa extremamente excitado.",{sissy:3}],
+["Às vezes, dependendo do momento.",{sissy:1}],
+["Prefiro ser o dominante ou ter igualdade.",{}],
+["Não me identifico com isso.",{}]]],
+
+["Se pudesse se transformar completamente em mulher por um dia (corpo, voz, roupa), o que faria?",
+[["Iria me maquiar, vestir sexy e procurar ser usada/fudida.",{sissy:3,cross:1}],
+["Iria me vestir bem feminina e aproveitar a aparência.",{cross:3}],
+["Talvez experimentasse, mas sem grande empolgação.",{cross:1}],
+["Não tenho interesse.",{}]]],
+
+["A palavra “sissy” (homem afeminado, submisso, que gosta de ser usado) te provoca o quê?",
+[["Me identifica bastante. Gosto do termo.",{sissy:3}],
+["Me deixa curioso e um pouco excitado.",{sissy:2}],
+["Não me representa.",{}],
+["Me deixa desconfortável.",{}]]],
+
+["Você já comprou ou guarda peças íntimas femininas escondidas?",
+[["Sim, tenho várias e uso com frequência.",{cross:3,sissy:1}],
+["Já comprei algumas e uso de vez em quando.",{cross:2}],
+["Já pensei muito em comprar, mas ainda não fiz.",{cross:1}],
+["Não.",{}]]],
+
+["No fundo, o que mais combina com você agora?",
+[["Quero me vestir de mulher e ser tratado como uma putinha submissa.",{sissy:3,cross:1}],
+["Gosto de me vestir de mulher, mas não necessariamente de ser submisso sexualmente.",{cross:3}],
+["Tenho algumas curiosidades, mas nada muito forte.",{cross:1,sissy:1}],
+["Nada disso me representa. Sou homem e gosto da minha expressão masculina.",{}]]]
 ];
-let answers=Array(qs.length).fill(-1),i=0;const el=id=>document.getElementById(id),q=el("question"),opts=el("options"),next=el("next"),back=el("back"),res=el("result");
-function draw(){el("progress").textContent="Pergunta "+(i+1)+" de "+qs.length;el("bar").style.width=((i+1)/qs.length*100)+"%";q.textContent=qs[i][0];opts.innerHTML="";qs[i][1].forEach((a,n)=>{const b=document.createElement("button");b.type="button";b.className="option"+(answers[i]===n?" selected":"");b.setAttribute("aria-pressed",answers[i]===n);const d=document.createElement("span");d.className="dot";const t=document.createElement("span");t.textContent=a[0];b.append(d,t);b.onclick=()=>{answers[i]=n;draw()};opts.append(b)});back.disabled=i===0;next.disabled=answers[i]===-1;next.textContent=i===qs.length-1?"Ver resultado":"Próxima";}
-function finish(){const s={cross:0,sissy:0,man:0,woman:0,otherid:0,hetero:0,homo:0,multi:0,undefined:0};answers.forEach((a,n)=>Object.entries(qs[n][1][a][1]).forEach(([k,v])=>s[k]+=v));res.innerHTML="";const h=document.createElement("h2");h.textContent="Seu panorama";res.append(h);const lines=[
-s.cross>=5?"Crossdresser: suas respostas sugerem que experimentar roupas ou estilos femininos pode ser uma forma significativa de expressão para você.":"Crossdresser: você não demonstrou uma tendência forte nesse sentido agora — talvez não seja algo que procure ou ainda esteja descobrindo.",
-s.sissy>=4?"Sissy: o termo parece despertar identificação ou curiosidade. Explore o significado que ele tem para você, sem pressão.":"Sissy: você não indicou uma identificação forte com esse termo. Ele não é obrigatório para ninguém.",
-s.man?"Identidade: você se reconhece como homem. Isso pode coexistir perfeitamente com uma expressão feminina ou crossdresser.":s.woman?"Identidade: você se reconhece como mulher.":s.otherid?"Identidade: você indicou uma vivência não binária, fluida ou outro termo.":"Identidade: suas respostas não definem sua identidade de gênero; só você pode nomeá-la.",
-s.hetero?"Atração: você indicou atração principalmente por pessoas de outro gênero. Isso pode ser compatível com heterossexualidade, conforme sua identidade.":s.homo?"Atração: você indicou atração principalmente por pessoas do mesmo gênero.":s.multi?"Atração: você indicou atração por pessoas de mais de um gênero.":"Atração: suas respostas não apontam uma orientação específica — e não há obrigação de escolher um rótulo.",
-"Lembrete: roupas, feminilidade ou o termo sissy não determinam orientação sexual. Um homem heterossexual pode ser crossdresser. Nenhuma dessas vivências é mais ou menos normal que outra."
-];lines.forEach(t=>{const p=document.createElement("p");p.textContent=t;res.append(p)});const again=document.createElement("button");again.className="btn alt";again.textContent="Refazer quiz";again.onclick=()=>{answers.fill(-1);i=0;res.hidden=true;q.hidden=false;opts.hidden=false;back.hidden=false;next.hidden=false;draw()};res.append(again);q.hidden=true;opts.hidden=true;back.hidden=true;next.hidden=true;res.hidden=false;}
-next.onclick=()=>{if(i<qs.length-1){i++;draw()}else finish()};back.onclick=()=>{if(i>0){i--;draw()}};draw();
+
+let answers = Array(qs.length).fill(-1), i = 0;
+const el = id => document.getElementById(id);
+const q = el("question"), opts = el("options"), next = el("next"), back = el("back"), res = el("result");
+
+function draw(){
+  el("progress").textContent = "Pergunta " + (i+1) + " de " + qs.length;
+  el("bar").style.width = ((i+1)/qs.length*100) + "%";
+  q.textContent = qs[i][0];
+  opts.innerHTML = "";
+  qs[i][1].forEach((a,n)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option" + (answers[i]===n ? " selected" : "");
+    b.setAttribute("aria-pressed", answers[i]===n);
+    const d = document.createElement("span"); d.className = "dot";
+    const t = document.createElement("span"); t.textContent = a[0];
+    b.append(d,t);
+    b.onclick = ()=>{ answers[i]=n; draw(); };
+    opts.append(b);
+  });
+  back.disabled = i===0;
+  next.disabled = answers[i]===-1;
+  next.textContent = i===qs.length-1 ? "Ver resultado" : "Próxima";
+}
+
+function finish(){
+  const s = {cross:0, sissy:0};
+  answers.forEach((a,n)=> Object.entries(qs[n][1][a][1]).forEach(([k,v])=> s[k]+=v));
+
+  let title = "", text = "";
+
+  if(s.sissy >= 12 && s.sissy > s.cross){
+    title = "Você tem perfil forte de Sissy";
+    text = "Suas respostas apontam para uma identificação clara com o lado sissy: desejo de se feminilizar, se sentir submisso, dar o cu e ser usado. Isso costuma ser mais do que só gostar de roupa — envolve fantasia de entrega e humilhação consensual.";
+  } else if(s.cross >= 9 && s.cross > s.sissy){
+    title = "Você tem perfil de Crossdresser";
+    text = "Você demonstra um interesse real e significativo em se vestir e se apresentar de forma feminina. A parte sexual submissa (sissy) aparece menos forte nas suas respostas. Muitos crossdressers são só isso: gostam da roupa, da aparência e da expressão feminina, sem necessariamente querer ser “putinha”.";
+  } else if(s.sissy >= 8 && s.cross >= 7){
+    title = "Você mistura Sissy e Crossdresser";
+    text = "Suas respostas mostram tanto desejo de se vestir de mulher quanto de se sentir submisso e ser penetrado. Os dois lados aparecem com força. Muitos homens ficam exatamente nessa zona intermediária.";
+  } else if(s.sissy >= 6 || s.cross >= 5){
+    title = "Você tem curiosidade, mas ainda não está definido";
+    text = "Existem indícios de interesse (seja por roupa feminina, seja por submissão), mas ainda não é algo dominante. Pode ser só fantasia, pode evoluir, ou pode ficar só na curiosidade. Só o tempo e a experimentação vão mostrar.";
+  } else {
+    title = "Nenhum dos dois (pelo menos por enquanto)";
+    text = "Suas respostas não apontam uma identificação forte nem com crossdressing nem com o perfil sissy. Você parece confortável com a expressão masculina tradicional e não demonstrou desejo intenso pelas práticas mais íntimas perguntadas.";
+  }
+
+  res.innerHTML = "";
+  const h = document.createElement("h2");
+  h.textContent = title;
+  res.append(h);
+
+  const p1 = document.createElement("p");
+  p1.textContent = text;
+  res.append(p1);
+
+  const p2 = document.createElement("p");
+  p2.innerHTML = "<strong>Pontuação bruta:</strong> Crossdresser " + s.cross + " pts • Sissy " + s.sissy + " pts";
+  res.append(p2);
+
+  const p3 = document.createElement("p");
+  p3.textContent = "Lembrete: isso é só um espelho baseado nas suas respostas de hoje. Ninguém é obrigado a se encaixar em rótulo nenhum.";
+  res.append(p3);
+
+  const again = document.createElement("button");
+  again.className = "btn alt";
+  again.textContent = "Refazer quiz";
+  again.onclick = ()=>{
+    answers.fill(-1); i=0;
+    res.hidden=true; q.hidden=false; opts.hidden=false; back.hidden=false; next.hidden=false;
+    draw();
+  };
+  res.append(again);
+
+  q.hidden = true; opts.hidden = true; back.hidden = true; next.hidden = true; res.hidden = false;
+}
+
+next.onclick = ()=>{ if(i < qs.length-1){ i++; draw(); } else finish(); };
+back.onclick = ()=>{ if(i > 0){ i--; draw(); } };
+draw();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
