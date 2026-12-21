@@ -8,7 +8,7 @@
   <title>Contos — Sissy & Crossdresser</title>
   <style>
     :root{--ink:#30232d;--muted:#766674;--pink:#c65d91;--rose:#f4dce8;--cream:#fffafc;--line:#eadbe4;--plum:#58364f}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    *{box-sizing:border-box}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
     a{color:inherit}.wrap{width:min(920px,calc(100% - 40px));margin:auto}
     header{padding:20px 0;border-bottom:1px solid var(--line);background:#fffafce8;position:sticky;top:0;backdrop-filter:blur(12px);z-index:5}
     .nav{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;color:var(--plum)}.brand span{color:var(--pink)}
@@ -35,7 +35,7 @@
 <body>
   <header><div class="wrap nav">
     <a class="brand" href="index.html">SISSY <span>&</span> CROSSDRESSER</a>
-    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="fotos.html">Fotos</a><a href="quiz.html">Quiz</a></nav>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="fotos.html">Fotos</a><a href="contos.html">Contos</a><a href="desafios.html">Desafios</a><a href="academia.html">Academia</a><a href="quiz.html">Quiz</a></nav>
   </div></header>
   <main class="wrap">
     <a class="back" href="index.html">← Voltar ao início</a>
@@ -177,6 +177,7 @@
         const rateSelect = document.getElementById('audioRate' + suffix);
         const status = document.getElementById('audioStatus' + suffix);
         const article = document.getElementById(articleId);
+        if (!playButton || !article) return;
         const paragraphs = Array.from(article.querySelectorAll('p:not(.endnote)'));
         if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
           status.textContent = 'A leitura em voz alta não está disponível neste navegador. Experimente abrir esta página no Chrome atualizado.';
@@ -275,13 +276,14 @@
         });
         voiceSelect.addEventListener('change', () => { if (isPlaying || isPaused) startReading(false); });
         rateSelect.addEventListener('change', () => { if (isPlaying || isPaused) startReading(false); });
-        if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+        if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', loadVoices);
         loadVoices();
         updateControls();
       }
       setupReader('', 'conto-01');
       setupReader('2', 'conto-02');
       setupReader('3', 'conto-03');
+      window.setupStoryReader = setupReader;
     })();
   </script>
   <script>
@@ -331,12 +333,29 @@
           article.appendChild(paragraph);
         });
       }
+      function createAudioPlayer(suffix) {
+        const section = document.createElement('section');
+        section.className = 'audio-player';
+        section.setAttribute('aria-label', 'Player de leitura em voz alta');
+        section.innerHTML =
+          '<div class="audio-top"><div class="audio-icon" aria-hidden="true">♫</div>' +
+          '<div><div class="audio-title">Ouvir este conto</div><div class="audio-subtitle">Narração usando a voz do seu navegador</div></div></div>' +
+          '<div class="audio-actions">' +
+          '<button class="audio-btn" id="audioPlay' + suffix + '" type="button">▶ Ouvir conto</button>' +
+          '<button class="audio-btn secondary" id="audioPause' + suffix + '" type="button" disabled>Ⅱ Pausar</button>' +
+          '<button class="audio-btn secondary" id="audioStop' + suffix + '" type="button" disabled>■ Parar</button></div>' +
+          '<div class="audio-options">' +
+          '<label>Voz<select id="audioVoice' + suffix + '"><option value="">Voz padrão em português</option></select></label>' +
+          '<label>Velocidade<select id="audioRate' + suffix + '"><option value="0.8">Mais lenta</option><option value="0.9" selected>Tranquila</option><option value="1">Normal</option><option value="1.1">Um pouco rápida</option></select></label></div>' +
+          '<div class="audio-status" id="audioStatus' + suffix + '" role="status" aria-live="polite">Toque em “Ouvir conto” para começar.</div>';
+        return section;
+      }
       async function loadStories() {
         try {
           const response = await fetch('contos/manifest.json');
           if (!response.ok) throw new Error('Não foi possível carregar a lista de contos.');
           const manifest = await response.json();
-          for (const entry of manifest.contos || []) {
+          for (const [entryIndex, entry] of (manifest.contos || []).entries()) {
             if (entry.publicado !== true) continue;
             const fileResponse = await fetch(entry.arquivo);
             if (!fileResponse.ok) continue;
@@ -344,7 +363,7 @@
             const story = {...entry, ...parsed.meta};
             const article = document.createElement('article');
             article.className = 'story';
-            article.id = story.id || '';
+            article.id = story.id || ('conto-novo-' + (entryIndex + 1));
             const meta = document.createElement('div');
             meta.className = 'story-meta';
             meta.textContent = [story.numero, story.categoria, story.data].filter(Boolean).join(' · ');
@@ -366,8 +385,11 @@
               }
               article.appendChild(figure);
             }
+            const readerSuffix = '-' + article.id.replace(/[^a-zA-Z0-9_-]/g, '');
+            article.appendChild(createAudioPlayer(readerSuffix));
             addParagraphs(article, parsed.body);
             container.appendChild(article);
+            if (typeof window.setupStoryReader === 'function') window.setupStoryReader(readerSuffix, article.id);
           }
           if (!container.children.length) container.innerHTML = '<p class="notice">Novos contos aparecerão aqui em breve. 💗</p>';
         } catch (error) {

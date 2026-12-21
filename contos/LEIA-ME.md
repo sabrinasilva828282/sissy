@@ -6,7 +6,7 @@ Agora cada história fica em seu próprio arquivo Markdown (.md). Você não pre
 
 - `modelo.md`: modelo para copiar quando criar uma história.
 - `manifest.json`: lista dos contos que o site deve carregar.
-- `conto_04.md`: primeiro modelo de história, ainda não publicado.
+- `conto_04.md` e `conto_05.md`: contos já publicados (veja `manifest.json`).
 - `../fotos/contos/`: pasta das imagens de capa.
 
 ## Publicar uma história
@@ -24,5 +24,7 @@ Agora cada história fica em seu próprio arquivo Markdown (.md). Você não pre
 - O caminho da imagem é relativo à raiz do site: use `fotos/contos/nome-da-imagem.png`.
 - O caminho do Markdown no manifesto é relativo à raiz do site: use `contos/conto_05.md`.
 - Para deixar uma história em rascunho, mantenha `publicado: false` no manifesto. O campo `publicado` dentro do Markdown é apenas informativo.
+- Atenção: como este repositório é público, um rascunho só fica fora da listagem do site — o arquivo continua acessível por link direto no GitHub. Não coloque nada realmente privado aqui.
+- Se a imagem de capa ainda não foi enviada, omita o campo `imagem` do Markdown (mantenha `imagemAlt` e `legenda` para depois); assim o conto publica sem imagem quebrada.
 - Use um ID diferente para cada conto, como `conto-05`, `conto-06` etc.
 - O GitHub não mantém pastas vazias; os arquivos de instrução e modelo garantem que as pastas apareçam.

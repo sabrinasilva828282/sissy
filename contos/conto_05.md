@@ -4,7 +4,6 @@ id: "conto-05"
 titulo: "Babydoll Vermelho"
 categoria: "Sissy"
 data: "Dezembro de 2026"
-imagem: "fotos/contos/conto_05.png"
 imagemAlt: "Imagem de capa do conto 05"
 legenda: "Ele saiu de casa vestido de homem… e voltou com o cuzinho cheio. 💗"
 publicado: true
