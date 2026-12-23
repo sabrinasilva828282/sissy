@@ -28,6 +28,14 @@
     .audio-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:15px}.audio-options label{display:grid;gap:5px;flex:1;min-width:170px;color:var(--muted);font-size:.82rem;font-weight:700}.audio-options select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
     .audio-status{margin-top:12px;color:var(--muted);font-size:.85rem}.story p.is-speaking{background:#fff1f7;outline:8px solid #fff1f7;border-radius:3px}
     .endnote{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-style:italic}
+    .toc{margin:34px 0 8px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#fffafd,#f9edf3)}
+    .toc h2{margin:0 0 6px;color:var(--plum);font-size:1.35rem}
+    .toc p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+    .toc ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .toc a{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none}
+    .toc a:hover{border-color:var(--pink)}
+    .toc .toc-num{color:var(--pink);font-weight:800;white-space:nowrap}
+    .toc .toc-audio{color:var(--muted);font-size:.85rem;white-space:nowrap}
     footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
     @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}}
   </style>
@@ -43,11 +51,25 @@
     <h1>Contos & <span style="color:var(--pink)">fantasias</span></h1>
     <p class="lead">Histórias sobre descobertas, pequenos riscos, feminilidade e aqueles momentos em que a coragem fala mais alto que a vergonha.</p>
     <div class="notice"><strong>Conteúdo 18+.</strong> Ficção sensual destinada exclusivamente a adultos. Todas as situações são imaginadas entre pessoas adultas e com respeito aos limites e ao consentimento.</div>
+    <section class="toc" aria-label="Sumário dos contos">
+      <h2>Sumário</h2>
+      <p>Oito contos, todos com áudio narrado pela Valentina. Toque em um título para ir direto a ele. 💗</p>
+      <ol>
+        <li><a href="#conto-01"><span><span class="toc-num">Conto 01</span> · Um segredo por baixo do look de treino</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-02"><span><span class="toc-num">Conto 02</span> · O dia em que minhas pernas ficaram à mostra</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-03"><span><span class="toc-num">Conto 03</span> · Uma compra rápida e um segredo por baixo do jeans</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-04"><span><span class="toc-num">Conto 04</span> · Seda e Segredo</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-05"><span><span class="toc-num">Conto 05</span> · Babydoll Vermelho</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-06"><span><span class="toc-num">Conto 06</span> · Rosa por baixo, fogo por dentro</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-07"><span><span class="toc-num">Conto 07</span> · O primeiro passeio de calcinha rosa</span><span class="toc-audio">♫ com áudio</span></a></li>
+        <li><a href="#conto-08"><span><span class="toc-num">Conto 08</span> · Na casa da Valentina</span><span class="toc-audio">♫ com áudio</span></a></li>
+      </ol>
+    </section>
     <article class="story" id="conto-01">
       <div class="story-meta">Conto 01 · Academia · Descoberta</div>
       <h2>Um segredo por baixo do look de treino</h2>
       <figure class="story-illustration">
-        <img src="fotos/contos/conto_01.png" alt="Pessoa em roupa de academia rosa e short cinza, vista de costas e sem mostrar o rosto." loading="lazy">
+        <img src="fotos/contos/conto_01.webp" alt="Pessoa em roupa de academia rosa e short cinza, vista de costas e sem mostrar o rosto." loading="lazy">
         <figcaption>Um pequeno segredo por baixo do look de treino. 💗</figcaption>
       </figure>
       <section class="audio-player" aria-label="Player do conto narrado pela Valentina">
@@ -70,7 +92,7 @@
       <div class="story-meta">Conto 02 · Academia · Autoconfiança</div>
       <h2>O dia em que minhas pernas ficaram à mostra</h2>
       <figure class="story-illustration">
-        <img src="fotos/contos/conto_02.png" alt="Pessoa adulta de cabelo loiro comprido, com roupa de academia rosa e short cinza, diante do espelho antes de sair para treinar." loading="lazy">
+        <img src="fotos/contos/conto_02.webp" alt="Pessoa adulta de cabelo loiro comprido, com roupa de academia rosa e short cinza, diante do espelho antes de sair para treinar." loading="lazy">
         <figcaption>Um último olhar no espelho antes de sair para a academia. 💗</figcaption>
       </figure>
       <section class="audio-player" aria-label="Player do conto narrado pela Valentina">
@@ -95,7 +117,7 @@
       <div class="story-meta">Conto 03 · Saída noturna · Adrenalina</div>
       <h2>Uma compra rápida e um segredo por baixo do jeans</h2>
       <figure class="story-illustration">
-        <img src="fotos/contos/conto_03.png" alt="Cena noturna do conto 03, ao lado do carro no estacionamento do mercado" loading="lazy">
+        <img src="fotos/contos/conto_03.webp" alt="Cena noturna do conto 03, ao lado do carro no estacionamento do mercado" loading="lazy">
         <figcaption>Uma saída aparentemente comum, com um pequeno segredo. 💗</figcaption>
       </figure>
       <section class="audio-player" aria-label="Player do conto narrado pela Valentina">
