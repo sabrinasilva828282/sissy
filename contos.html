@@ -350,6 +350,22 @@
           '<div class="audio-status" id="audioStatus' + suffix + '" role="status" aria-live="polite">Toque em “Ouvir conto” para começar.</div>';
         return section;
       }
+      function createRecordedAudioPlayer(src) {
+        const section = document.createElement('section');
+        section.className = 'audio-player';
+        section.setAttribute('aria-label', 'Player do conto narrado pela Valentina');
+        const top = document.createElement('div');
+        top.className = 'audio-top';
+        top.innerHTML = '<div class="audio-icon" aria-hidden="true">♫</div>' +
+          '<div><div class="audio-title">Ouvir na voz da Valentina</div><div class="audio-subtitle">Conto narrado pela amiga da Sabrina</div></div>';
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.preload = 'metadata';
+        audio.src = src;
+        audio.style.width = '100%';
+        section.append(top, audio);
+        return section;
+      }
       async function loadStories() {
         try {
           const response = await fetch('contos/manifest.json');
@@ -386,10 +402,14 @@
               article.appendChild(figure);
             }
             const readerSuffix = '-' + article.id.replace(/[^a-zA-Z0-9_-]/g, '');
-            article.appendChild(createAudioPlayer(readerSuffix));
+            if (story.audio) {
+              article.appendChild(createRecordedAudioPlayer(story.audio));
+            } else {
+              article.appendChild(createAudioPlayer(readerSuffix));
+            }
             addParagraphs(article, parsed.body);
             container.appendChild(article);
-            if (typeof window.setupStoryReader === 'function') window.setupStoryReader(readerSuffix, article.id);
+            if (!story.audio && typeof window.setupStoryReader === 'function') window.setupStoryReader(readerSuffix, article.id);
           }
           if (!container.children.length) container.innerHTML = '<p class="notice">Novos contos aparecerão aqui em breve. 💗</p>';
         } catch (error) {
