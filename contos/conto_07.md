@@ -4,9 +4,9 @@ id: "conto-07"
 titulo: "O primeiro passeio de calcinha rosa"
 categoria: "Sissy"
 data: "Dezembro de 2026"
-imagem: "fotos/academia/conjunto_rosa_01.webp"
-imagemAlt: "Sabrina de costas na academia, com conjunto fitness rosa"
-legenda: "Rosa por baixo, corajosa por dentro. 💗"
+imagem: "fotos/contos/conto_07.webp"
+imagemAlt: "Sabrina de costas no mercadinho, de jeans escuro e camiseta, segurando uma cestinha de compras"
+legenda: "Ninguém percebeu. Mas ela sabia. 💗"
 audio: "contos/conto_07.mp3"
 publicado: true
 ---
