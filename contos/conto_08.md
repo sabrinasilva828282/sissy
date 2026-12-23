@@ -4,6 +4,9 @@ id: "conto-08"
 titulo: "Na casa da Valentina"
 categoria: "Sissy"
 data: "Dezembro de 2026"
+imagem: "fotos/contos/conto_08.webp"
+imagemAlt: "Sabrina de vestido rosa diante da porta entreaberta da casa da Valentina, com luz rosada saindo de dentro"
+legenda: "A porta estava entreaberta. Ela sabia o que a esperava lá dentro. 💗"
 audio: "contos/conto_08.mp3"
 publicado: true
 ---
