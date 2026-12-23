@@ -7,6 +7,7 @@ data: "Dezembro de 2026"
 imagem: "fotos/contos/conto_04.png"
 imagemAlt: "Imagem de capa do conto 04"
 legenda: "Ele trancou a porta… e se entregou pela primeira vez. 💗"
+audio: "contos/conto_04.mp3"
 publicado: true
 ---
 

@@ -6,6 +6,7 @@ categoria: "Sissy"
 data: "Dezembro de 2026"
 imagemAlt: "Imagem de capa do conto 05"
 legenda: "Ele saiu de casa vestido de homem… e voltou com o cuzinho cheio. 💗"
+audio: "contos/conto_05.mp3"
 publicado: true
 ---
 

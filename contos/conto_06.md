@@ -7,6 +7,7 @@ data: "Dezembro de 2026"
 imagem: "fotos/academia/conjunto_rosa_01.webp"
 imagemAlt: "Imagem de capa do conto 06"
 legenda: "De rosa, sendo exatamente quem ela queria ser. 💗"
+audio: "contos/conto_06.mp3"
 publicado: true
 ---
 
